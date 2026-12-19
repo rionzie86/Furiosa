@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050608">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Furiosa">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icona-192.png">
+<link rel="icon" href="icona-192.png">
+<meta name="robots" content="noindex,nofollow">
+<title>Furiosa · Archivio dei giocatori</title>
+<meta name="claude:search" content="Archivio della campagna di Dungeons &amp; Dragons Furiosa, per i giocatori. Si sfogliano la cronaca delle sessioni, i quattro protagonisti, le persone incontrate, i luoghi, il mondo e lo zaino del gruppo. Aspetto cinematografico e scuro, come un'app di streaming, con illustrazioni ad acquerello e inchiostro. Wiki di campagna, compendio dei giocatori.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--red:#c5162e;--ink:#050608;--t2:#c3c8d2;--t3:#9ba1ad;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ink);color:#fff}
+body{font:16px/1.5 Geist,Inter,system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+h1,h2,h3,p,ul,ol{margin:0}
+[hidden]{display:none!important}
+.glass{background:rgba(14,16,21,.66);backdrop-filter:blur(28px) saturate(1.3);-webkit-backdrop-filter:blur(28px) saturate(1.3);border:1px solid rgba(255,255,255,.12)}
+.im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%;transition:transform .5s var(--ease)}
+.card:hover .im{transform:scale(1.05)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* sfondo */
+#bg{position:fixed;inset:0;z-index:0}
+#bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 30%;animation:fi .6s}
+#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,8,.95),rgba(5,6,8,.78) 38%,rgba(5,6,8,.22) 78%),linear-gradient(0deg,rgba(5,6,8,1),rgba(5,6,8,0) 55%),linear-gradient(180deg,rgba(5,6,8,.75),rgba(5,6,8,0) 22%)}
+#bg.chiaro::after{background:linear-gradient(90deg,rgba(5,6,8,.88),rgba(5,6,8,.45) 38%,rgba(5,6,8,0) 70%),linear-gradient(0deg,rgba(5,6,8,1),rgba(5,6,8,0) 45%),linear-gradient(180deg,rgba(5,6,8,.6),rgba(5,6,8,0) 18%)}
+#bg.chiaro img{filter:brightness(1.25) saturate(1.1)}
+#bg.forte::after{background:linear-gradient(0deg,rgba(5,6,8,.97),rgba(5,6,8,.82) 50%,rgba(5,6,8,.55))}
+@keyframes fi{from{opacity:0}}
+
+/* testata */
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:calc(18px + env(safe-area-inset-top)) max(40px,env(safe-area-inset-right)) 18px max(40px,env(safe-area-inset-left));background:linear-gradient(180deg,rgba(5,6,8,.85),rgba(5,6,8,0))}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.04em;text-decoration:none;margin-right:6px}
+.logo span{color:#ffc4c0}
+#sez{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+#sez a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:22px;color:var(--t2);font-weight:500;text-decoration:none}
+#sez a[aria-current=page]{background:rgba(255,255,255,.16);color:#fff;font-weight:600}
+#cerca{position:relative;width:260px;flex:none}
+#cerca input{width:100%;height:46px;padding:0 18px;border-radius:23px}
+#cerca input::placeholder{color:#d5d8df;opacity:1}
+#pieno{flex:none;width:46px;height:46px;border-radius:23px;display:grid;place-items:center}
+#pieno svg{width:20px;height:20px}
+#tab{display:none}
+#avviso{position:fixed;z-index:40;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(420px,100vw - 32px);padding:14px 18px;border-radius:18px;background:rgba(20,22,29,.97);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 50px rgba(0,0,0,.6);font-size:15px}
+#ris{position:absolute;top:54px;right:0;width:min(420px,100vw - 32px);max-height:70vh;overflow:auto;padding:8px;border-radius:22px;background:rgba(16,18,24,.97);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#ris button{display:flex;gap:12px;align-items:center;width:100%;padding:8px;border-radius:14px;text-align:left}
+#ris button:hover,#ris button:focus-visible{background:rgba(255,255,255,.08)}
+#ris i{position:relative;flex:none;width:48px;height:48px;border-radius:12px;overflow:hidden;background:#7d1424}
+#ris b{display:block;font-weight:600}#ris small{display:block;color:var(--t3);font-size:14px}
+#ris p{padding:12px;color:var(--t2)}
+
+main{position:relative;z-index:1;padding:0 40px 60px;min-height:calc(100vh - 82px)}
+
+/* scena */
+.scena{display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100vh - 82px - 150px);padding:40px 0 28px;gap:18px;max-width:760px}
+.pre{color:#ffc4c0;font-size:19px;font-weight:600;letter-spacing:-.02em}
+.scena h1{font-size:clamp(46px,7.5vw,112px);line-height:.92;font-weight:600;letter-spacing:-.055em;text-wrap:balance}
+.qua{color:#d5d8df;font-size:18px}
+.fatti{list-style:none;padding:0;display:grid;gap:10px;font-size:clamp(18px,2.4vh,23px);line-height:1.3;font-weight:500;letter-spacing:-.02em}
+.fatti li{padding-left:18px;position:relative}.fatti li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.azioni{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:10px 24px;line-height:1.2;border-radius:25px;background:rgba(255,255,255,.16);font-size:17px;font-weight:600;text-decoration:none}
+.btn.w{background:#fff;color:#0b0d11}
+.btn:hover{filter:brightness(1.15)}
+
+/* file e griglie */
+.fila{margin-top:30px}
+.fila h2{font-size:22px;font-weight:600;letter-spacing:-.03em;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.fila h2 a{font-size:15px;font-weight:500;color:var(--t2)}
+.griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.griglia.l{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{position:relative;display:block;height:170px;border-radius:22px;overflow:hidden;background:#7d1424;text-align:left;text-decoration:none;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.griglia.l .card{height:190px}
+.card .tt{position:absolute;inset:auto 0 0;padding:44px 16px 13px;background:linear-gradient(0deg,rgba(5,6,8,.94),rgba(5,6,8,0));font-weight:600;font-size:18px;line-height:1.2}
+.card small{display:block;font-weight:400;font-size:14px;color:#d5d8df;margin-top:3px}
+.tessera{display:flex;flex-direction:column;gap:6px;min-height:106px;padding:18px 20px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);text-decoration:none;text-align:left}
+.tessera b{font-size:18px;font-weight:600}.tessera small{font-size:15px;color:var(--t2)}
+.tessera:hover{background:rgba(255,255,255,.13)}
+
+/* pillole filtro */
+.pill{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 18px}
+.pill button{min-height:44px;padding:0 18px;border-radius:22px;background:rgba(255,255,255,.12);font-weight:500}
+.pill button[aria-pressed=true]{background:#fff;color:#0b0d11}
+
+/* lettura */
+.titolo{padding:60px 0 10px;max-width:900px}
+.titolo h1{font-size:clamp(42px,6vw,84px);line-height:.95;font-weight:600;letter-spacing:-.05em}
+.lettura{max-width:760px;padding:26px 30px;border-radius:28px;background:rgba(10,12,16,.86);border:1px solid rgba(255,255,255,.1);font-size:18px;line-height:1.65;color:#e4e6eb}
+.lettura p+p{margin-top:14px}
+.lettura h3{font-size:21px;font-weight:600;letter-spacing:-.02em;color:#fff;margin:26px 0 8px}
+.lettura h3:first-child{margin-top:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:14px;font-weight:500;color:#e4e6eb}
+.lk{display:inline;color:#fff;text-decoration:underline;text-decoration-color:rgba(255,196,192,.55);text-underline-offset:3px;text-decoration-thickness:1.5px;font-weight:500}
+.lk:hover{text-decoration-color:#ffc4c0;color:#ffc4c0}
+details.ap{border-radius:18px;background:rgba(255,255,255,.07);margin-top:10px}
+details.ap summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;font-weight:600;cursor:pointer;list-style:none}
+details.ap summary::-webkit-details-marker{display:none}
+details.ap summary::after{content:"+";font-size:22px;font-weight:400}details.ap[open] summary::after{content:"−"}
+details.ap>div{padding:0 18px 16px}
+
+/* cronaca */
+.cr{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px}
+.cr .scena{flex:1 1 480px}
+.volti{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:340px;padding-bottom:28px}
+.volti .card{height:clamp(96px,16vh,160px)}
+.volti .card .tt{font-size:16px;padding:36px 14px 11px}
+#dock{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 8px}
+#dock a{position:relative;flex:1 1 64px;min-width:64px;height:76px;border-radius:18px;overflow:hidden;background:#222;opacity:.6;transition:flex .45s var(--ease),opacity .3s}
+#dock a:hover{opacity:.9}
+#dock span{display:none;position:absolute;inset:0;align-items:flex-end;padding:0 14px 10px;background:linear-gradient(0deg,rgba(5,6,8,.88),rgba(5,6,8,.1));box-shadow:inset 0 0 0 2px #fff;border-radius:18px;font-weight:600;font-size:15px;white-space:nowrap}
+#dock a[aria-current=true]{flex:3 1 220px;min-width:220px;opacity:1}#dock a[aria-current=true] span{display:flex}
+.racconto{margin-top:24px}
+
+/* scheda */
+#sch{position:fixed;z-index:30;right:24px;top:90px;bottom:24px;width:min(480px,100vw - 48px);display:flex;flex-direction:column;border-radius:30px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);background:rgba(16,18,24,.94);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.12);animation:su .4s var(--ease)}
+@keyframes su{from{transform:translateY(16px);opacity:0}}
+#sch .foto{position:relative;flex:none;height:220px;background:#7d1424}
+#sch .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 25%}
+#sch.t .foto{height:0}
+#sch .x{position:absolute;z-index:2;top:14px;width:44px;height:44px;border-radius:22px;background:rgba(5,6,8,.78);font-size:18px}
+#sch .x.c{right:14px}#sch .x.i{left:14px}
+#sch.t .corpo{padding-top:72px}
+.corpo{overflow-y:auto;padding:22px 26px 30px;display:grid;gap:16px;align-content:start;scrollbar-width:thin}
+.corpo h2{font-size:32px;line-height:1.02;font-weight:600;letter-spacing:-.045em}
+.corpo p{color:#e4e6eb;line-height:1.6}
+.corpo h3{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin-bottom:-6px}
+.chip{display:flex;flex-wrap:wrap;gap:8px}
+.chip button,.chip a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:4px 16px 4px 5px;border-radius:22px;background:rgba(255,255,255,.12);font-size:15px;font-weight:500;text-decoration:none}
+.chip i{position:relative;width:34px;height:34px;border-radius:17px;overflow:hidden;background:var(--red);flex:none}
+.chip a.s{padding-left:16px}
+
+/* zaino */
+.tab{width:100%;border-collapse:collapse;font-size:15.5px}
+.tab th{text-align:left;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);font-weight:600;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.14)}
+.tab td{padding:12px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+.tab tr:hover td{background:rgba(255,255,255,.04)}
+.tab td small{display:block;color:var(--t3);margin-top:3px}
+.box{overflow-x:auto;border-radius:24px;background:rgba(10,12,16,.86);border:1px solid rgba(255,255,255,.1);padding:6px 10px}
+.st{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;background:rgba(255,255,255,.12)}
+.st.perso,.st.usato,.st.consumato{background:rgba(197,22,46,.3);color:#ffd9d6}
+.borsa{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 24px}
+.borsa div{padding:16px 20px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+.borsa b{display:block;font-size:20px}.borsa small{color:var(--t2)}
+
+/* tenda del diario */
+.tenda{max-width:620px;margin:12vh 0 0;padding:34px;border-radius:30px;background:rgba(10,12,16,.9);border:1px solid rgba(255,255,255,.12);display:grid;gap:18px}
+.tenda h1{font-size:44px;line-height:1;font-weight:600;letter-spacing:-.05em}
+.tenda p{font-size:18px;color:#e4e6eb}
+
+footer{position:relative;z-index:1;padding:0 40px 40px;color:var(--t3);font-size:14px}
+
+@media(max-width:900px){
+ header{padding:calc(10px + env(safe-area-inset-top)) 16px 10px;flex-wrap:nowrap;gap:10px;background:rgba(5,6,8,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+ main,footer{padding-left:16px;padding-right:16px}
+ main{padding-bottom:100px}footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .logo{font-size:18px}#cerca{flex:1;width:auto}#cerca input{height:44px}#ris{position:fixed;left:16px;right:16px;top:calc(64px + env(safe-area-inset-top));width:auto}
+ #sez{display:none}
+ #tab{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:fixed;z-index:25;left:0;right:0;bottom:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:rgba(8,9,12,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.1)}
+ #tab a{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:50px;justify-content:center;font-size:11px;font-weight:500;color:var(--t3);text-decoration:none;border-radius:12px}
+ #tab a[aria-current=page]{color:#fff;background:rgba(255,255,255,.1)}
+ #tab svg{width:22px;height:22px}
+ .scena h1{font-size:clamp(40px,12vw,64px)}
+ .titolo{padding-top:28px}
+ .fatti{font-size:17px}
+ .tab thead{display:none}.tab tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.08)}.tab td{padding:0;border:0}.tab td:first-child{grid-column:1/-1}.tab td:nth-child(3){display:none}
+ #dock a{min-width:56px;height:64px}#dock a[aria-current=true]{min-width:160px}
+ .scena{min-height:62vh}
+ .volti{width:100%;grid-template-columns:repeat(2,1fr)}
+ #sch{left:12px;right:12px;width:auto;top:12px;bottom:12px}
+ .lettura{padding:20px}
+ .griglia{grid-template-columns:repeat(2,minmax(0,1fr))}.griglia.l{grid-template-columns:minmax(0,1fr)}.card{height:150px}
+}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<header>
+ <a class="logo" href="#home">Furiosa<span>.</span></a>
+ <nav id="sez" aria-label="Sezioni"></nav>
+ <div id="cerca"><input id="q" class="glass" type="search" placeholder="Cerca" aria-label="Cerca persone, luoghi, sessioni" autocomplete="off"><div id="ris" hidden></div></div>
+ <button id="pieno" class="glass" aria-label="Schermo intero" title="Schermo intero (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</header>
+<nav id="tab" aria-label="Sezioni"></nav>
+<div id="avviso" role="status" hidden></div>
+<main id="app"></main>
+<footer id="piede"></footer>
+<aside id="sch" hidden aria-label="Scheda"></aside>
+<script src="dati.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IM=(src,pos)=>src?`<img class="im" src="${src}" alt="" loading="lazy" onerror="this.remove()"${pos?` style="object-position:${pos}"`:''}>`:'';
+
+/* ---------- contenuti scritti per l'app ---------- */
+const LUOGHI=[
+ ['piazzetta-della-croce','La piazzetta della croce','Tresil, Città Vecchia','Quattro case altissime e sbilenche che si rubano il cielo, lastricato grigio scuro e una vecchia croce di pietra consumata. Da qui si sparisce in quattro direzioni, di tetto in tetto.',[]],
+ ['tresil','Tresil','La città','La grande città portuale dove tutto è cominciato: la Città Vecchia sulla collina, i Cantieri, il porto, le Biblioteche della Croce. Quattro lingue e quattro popoli nello stesso consiglio.',[]],
+ ['rosa-storta','La Rosa Storta','Tresil, Città Vecchia','La locanda di Whilliam. Qui il gruppo ha combattuto la sua prima notte insieme.',['Rosa Storta']],
+ ['rosa-dei-venti','La Rosa dei Venti','Tresil, Città Vecchia','La taverna degli avventurieri di Horlen: mappe nautiche alle pareti, un bancone di rovere scuro, una bussola rotta appesa come portafortuna e la bacheca degli incarichi. Horlen non tollera le risse.',['Rosa dei Venti']],
+ ['biblioteche-della-croce','Le Biblioteche della Croce','Tresil, nel parco','Si entra solo con la garanzia di un cittadino. Due piani sotto, Maeve lavora fra libri ammassati, pergamene e un fuoco sempre acceso.',['Biblioteche della Croce','biblioteca']],
+ ['casa-brenner','Casa Brenner','Tresil, i Cantieri','La casa con la porta verde e la fucina di Thomas e Greta, i genitori di Karl: statuine, ritratti, un orologio di Ferrath e uno specchio storto.',['casa Brenner','casa dei Brenner']],
+ ['ostrica-bianca','L\'Ostrica Bianca','Tresil, il porto','La casa imbiancata a calce sopra le banchine, di Miss Eria. Da qui è partita la carovana.',['Ostrica Bianca']],
+ ['pozzprofond','Pozzprofond','Sulla costa','Villaggio sulle scogliere: tetti di paglia anneriti dal fumo, una palude a nord e un pozzo enorme di mattoni scuri sul dirupo, «come un generale a guardia del suo esercito».',['Pozzprofond']],
+ ['fonte-verde','Fonte Verde','Ai margini della foresta','Il villaggio del rituale. Qui i quattro hanno visto Furiosa.',['Fonte Verde']],
+ ['villaggio','Il villaggio dei villici','Presso Fonte Verde','Dove è finita Lilglia.',['villici']],
+ ['larasha','Larasha','Sulla strada per Tresil','Una trentina di case sul margine del bosco, una stazione di posta e sette pozzi: tre allineati a nord, sul confine con la foresta.',['Larasha']],
+ ['tana-del-lortone','La Tana del Lortone','Larasha','La locanda costruita, dice la leggenda, sulla tomba del Lortone. Insegna di ferro battuto, dodici tavoli, due camini e un pozzo nell\'aia.',['Tana del Lortone','Lortone']],
+ ['campo-carovana','La carovana','Dal 18 al 21 del Terzo mese','I carri dell\'Ostrica Bianca, Madame Corvina, la sergente Marrow e le sue guardie. Quattro giorni di strada verso nord-est.',['carovana']],
+ ['sole-velato','Sole Velato','Ai piedi delle montagne','Il villaggio di montagna dove la carovana si è fermata, poco prima della salita, del tabernacolo e del ponte di legno.',['Sole Velato']],
+ ['casa-nel-meleto','La casa nel meleto','La sera del 21','Una casa in rovina in mezzo a un meleto, dove qualcuno cantava una ninna nanna.',['meleto']],
+ ['pozdefer','Pozdefer','Le terme','Ventiquattro ore di terme. Qui Rei ha gustato il cibo per la prima volta.',['Pozdefer','Pozz de Ferr','terme']],
+ ['la-vall','La Vall','Il paese dei taglialegna','Taglialegna, minatori, fabbri; piatti di cervo e d\'alce. Il paese delle tre Torri.',['La Vall','La Val']],
+ ['torre-est','La Torre Est','Il valico','Le guardie hanno fatto un cenno. Il gruppo è passato senza fermarsi.',['Torre Est']],
+ ['valico','Il valico','Sei giorni di cammino','Trappole e turni di guardia, il lupo nero nella nebbia, il canto in comune.',['valico']],
+ ['spinaferma','Spinaferma','Il villaggio','Morti sull\'uscio, animali nelle case, un neonato da nutrire e un uomo con la gamba spezzata che aspetta nel fango.',['Spinaferma']],
+ ['tempio','Il tempio a pagoda','Sullo sperone sopra Spinaferma','Al terzo piano qualcuno canta a un cristallo sospeso.',['tempio a pagoda','pagoda']]
+].map(([id,nome,sub,testo,alias])=>({id,nome,sub,testo,alias,img:`img/luoghi/${id}.webp`}));
+
+const MONDO=[
+ ['sei-madri','Le Sei Madri','Chi ha fatto il mondo','img/mondo/sei-madri.webp',`<p>Plasmarono il mondo a mani nude. Disubbidirono a Ithar e lo chiusero fuori dalla creazione.</p><p>La gente non le venera: le ricorda. Di loro restano le Scintille Divine.</p>`,['Sei Madri','Sei Figlie','Ithar']],
+ ['furiosa','Furiosa','La furia contro la morte','img/mondo/furiosa.webp',`<p>Una donna alta tre metri e mezzo, con una corona di spine, coperta di sangue non suo. Ai quattro ha chiesto una cosa sola: «Ricomponetemi».</p><p>A ciascuno ha offerto un dono e una libertà.</p>`,['Furiosa']],
+ ['frammenti','I frammenti','Vetri che non sono vetri','img/mondo/frammenti.webp',`<p>Otto schegge trovate dagli Otto Raggi in un tempio molto a est e divise per scherzo, una a testa, come souvenir.</p><p>«Siamo noi i frammenti? È questa la chiave?» Zoraya l'ha chiesto a Furiosa. Lei si è morsa le labbra, e non ha risposto.</p>`,['frammenti','frammento']],
+ ['mappa','La mappa del mondo','Kaelvaran','img/mondo/mappa.jpg',`<p>Kaelvaran e i suoi continenti: Solambar, Ferrath, Varlhavn, Shizen-Do.</p>`,['Kaelvaran']],
+ ['ferromarchi','I Ferromarchi','Ferrath · «Ogni ingranaggio ricorda. Ogni leva giudica.»','img/mondo/ferromarchi.webp',`<p>Il popolo delle officine e della procedura. La magia per loro è un'anomalia da regolare per legge; alla nascita si costruisce il primo oggetto del bambino, alla morte si smontano i suoi attrezzi.</p><p>Si dice «Mastro» davanti al nome di chi sa un mestiere. Sono Ferromarchi Nikla e la famiglia di Karl.</p>`,['Ferromarchi','Ferrath']],
+ ['varlmenn','I Varlmenn','Varlhavn · «La memoria è l\'unica fortezza che nessuno può espugnare.»','img/mondo/varlmenn.webp',`<p>Valli fredde, manieri di pietra, laghi. Casate, giuramenti e duelli d'onore, anche di poesia. Le anime dei morti vegliano i vivi.</p><p>Chi onora casata, antenati e giuramenti, si dice, può restare in piedi dopo essere stato trafitto e parlare a un morto.</p>`,['Varlmenn','Varlhavn']],
+ ['shizenka','Gli Shizenka','Shizen-Do · «Il gesto che non tradisce è già una preghiera.»','img/mondo/shizenka.webp',`<p>Montagne sacre, nebbie, giardini cerimoniali. La loro magia sta nel gesto: rotoli e sequenze eseguite alla perfezione.</p><p>Sugli altari di Tresil le offerte shizenka non le tocca nessuno.</p>`,['Shizenka','Shizen-Do']],
+ ['solnari','I Solnari','Solambar · «La tua fiamma non si spegne. Ma puoi scegliere cosa illumina.»','img/mondo/solnari.webp',`<p>Il popolo della Fiamma. La loro magia si canta, non si recita, e si spegne con l'ipocrisia. Le Lanterne Viventi si accendono cantando.</p><p>La società è divisa in cinque Vie; l'ultima è quella dei Figli della Cenere. Zoraya viene da Solambar.</p>`,['Solnari','Solambar']],
+ ['monete','Le monete','Bronzo, argento, oro','img/zaino/denaro.webp',`<p>Ogni metallo ha tre tagli, piccolo, medio e grande, e ogni taglio vale dieci volte il precedente: dieci bronzi piccoli fanno un bronzo medio, e così via fino all'oro grande.</p><p>Un contadino guadagna circa un bronzo grande al giorno, una guardia da tre a cinque. Una birra costa un paio di bronzi piccoli; un cavallo da uno a cinque argenti grandi.</p>`,['bronzo','argento']]
+].map(([id,nome,sub,img,html,alias])=>({id,nome,sub,img,html,alias}));
+
+const SPECIALI=[
+ ['mappa-di-refistas','La mappa di Refistas','Disegnata trent\'anni fa, arriva fino alla costa est, dove nessuno aveva disegnato niente di preciso. Le rovine sono oltre la dorsale. Ogni quadretto di strada vale due giorni a piedi.',['mappa di Refistas']],
+ ['maschera-e-mantello','Il mantello e la maschera','Il mantello azzurro-blu e tre o quattro pezzi della maschera bianca, freddi dentro e fuori. Li tiene Karl.',['maschera']],
+ ['scalpellino','Lo scalpellino del nonno','Un rotolo di cuoio con due soli attrezzi: uno scalpellino color argento che non annerisce e un martelletto d\'acciaio. Erano del nonno di Karl.',['scalpellino','martelletto']],
+ ['pendente','Il pendente vuoto','Un ciondolo con il tondo vuoto, su una catenella. Lo porta Karl.',['pendente','ciondolo']],
+ ['frammento-refistas','Il frammento di Refistas','Grande come un\'unghia del pollice, con glifi incisi su entrambe le facce, troppo fini per una mano umana.',['frammento di Refistas']]
+].map(([id,nome,testo,alias])=>({id,nome,testo,alias,img:`img/zaino/${id}.webp`}));
+
+/* ---------- indice delle schede ---------- */
+const ALIAS={zoraya:['Zoraya'],nikla:['Nikla'],karl:['Karl'],rei:['Rei'],'oswin-ozzie-krauss':['Ozzie','Oswin'],'dovas-gabbo':['Gabbo'],'mastro-balsan':['Balsan'],'dormund-il-dorato':['Dormund'],'madame-corvina':['Corvina'],'la-sergente-hilda-marrow':['Marrow','Hilda'],'greta-brenner-nata-flores':['Greta'],'thomas-brenner':['Thomas'],'crispo-vell-e-fosco':['Crispo','Fosco'],'tobio-e-gerd':['Tobio','Gerd'],'la-figura-mascherata':['figura mascherata','mascherata'],'il-colosso-dei-pozzi-il-lortone':['colosso'],'il-controllore-di-larasha':['Marcus','controllore'],'il-suonatore-cieco':['suonatore cieco'],'letizia':['Letizia'],'il-locandiere-della-tana-del-lortone':['locandiere'],'le-guardie-della-scorta':['guardie della scorta']};
+const E={};
+const addE=(k,o)=>{E[k]=o;o.k=k};
+DATI.pg.forEach(p=>addE('pg:'+p.id,{tipo:'Il gruppo',nome:p.nome.split(' ')[0],full:p.nome,img:p.img,pos:{rei:'52% 22%',karl:'62% 28%',nikla:'82% 28%',zoraya:'22% 26%'}[p.id],sub:'Giocata da '+p.giocatore,alias:[p.nome.split(' ')[0]],body:()=>`<div class="tags"><span>${esc(p.ruolo)}</span></div>${par(p.noto.join('\n'),'pg:'+p.id)}<p><a class="btn" href="#gruppo-${p.id}">Apri la scheda di ${esc(p.nome.split(' ')[0])}</a></p>`}));
+DATI.png.forEach(p=>addE('png:'+p.id,{tipo:p.gruppo,nome:p.nome.replace(/\s*\([^)]*\?\)/,''),img:p.img,sub:p.gruppo,alias:[p.nome,...(ALIAS[p.id]||[])],body:()=>`${p.tag.length?`<div class="tags">${p.tag.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${par(p.descrizione)}${p.storia?`<details class="ap"><summary>Che cosa è successo</summary><div>${par(p.storia)}</div></details>`:''}`}));
+DATI.otto.membri.forEach(m=>{if(Object.values(E).some(x=>x.nome===m.nome))return;addE('otto:'+m.id,{tipo:'Gli Otto Raggi',nome:m.nome,img:m.nome==='Lilglia'?'img/persone/lilglia.webp':'',sub:'Gli Otto Raggi di Kesper',alias:[m.nome],body:()=>`${m.tag?`<div class="tags">${[].concat(m.tag).map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${par(m.testo)}`})});
+addE('otto',{tipo:'Persone',nome:'Gli Otto Raggi di Kesper',img:DATI.otto.img,sub:'Il vecchio gruppo di Ados',alias:['Otto Raggi'],body:()=>par(DATI.otto.intro)});
+LUOGHI.forEach(l=>addE('luogo:'+l.id,{tipo:'Luoghi',nome:l.nome,img:l.img,sub:l.sub,alias:l.alias,body:()=>par(l.testo)}));
+MONDO.forEach(m=>addE('mondo:'+m.id,{tipo:'Il mondo',nome:m.nome,img:m.img,sub:m.sub,alias:m.alias,body:()=>m.html}));
+SPECIALI.forEach(o=>addE('ogg:'+o.id,{tipo:'Zaino',nome:o.nome,img:o.img,sub:'Oggetto speciale',alias:o.alias,body:()=>par(o.testo)}));
+
+/* collegamenti automatici: i nomi nel testo diventano link */
+const NOMI=[];Object.values(E).forEach(e=>e.alias.forEach(a=>{if(a&&a.length>2)NOMI.push([a,e.k])}));
+NOMI.sort((a,b)=>b[0].length-a[0].length);
+const rx=new RegExp('(?<![\\p{L}])('+NOMI.map(n=>n[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}])','gu');
+const KEY=new Map(NOMI.map(([a,k])=>[a,k]));
+const link=(t,no,vis=new Set())=>esc(t).replace(rx,m=>{const k=KEY.get(m);if(!k||k===no||vis.has(k))return m;vis.add(k);return `<button class="lk" data-k="${k}">${m}</button>`});
+const par=(t,no)=>{const vis=new Set();return String(t||'').split(/\n+/).filter(Boolean).map(x=>`<p>${link(x,no,vis)}</p>`).join('')};
+const testoS=s=>[s.titolo,s.luogo,s.riassunto,...s.eventi,...s.tag].join(' ');
+const citati=(t,max=6)=>{const r=[];let m;rx.lastIndex=0;const seen=new Set();for(const x of t.matchAll(rx)){const k=KEY.get(x[0]);if(k&&!seen.has(k)){seen.add(k);r.push(k)}}return r.filter(k=>E[k].img).sort((a,b)=>(a.startsWith('pg')?1:0)-(b.startsWith('pg')?1:0)).slice(0,max)};
+const compare=k=>{const e=E[k];return DATI.sessioni.filter(s=>{const t=testoS(s);return e.alias.some(a=>new RegExp('(?<![\\p{L}])'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}])','u').test(t))})};
+
+/* ---------- sezioni ---------- */
+const ICO={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',gruppo:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7.5M22 21v-1a6 6 0 0 0-4-5.6',cronaca:'M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM18 7h2v13M8 9h6M8 13h6',persone:'M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM3 22a9 9 0 0 1 18 0',luoghi:'M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',mondo:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2c3 3.2 3 16.8 0 20M12 2c-3 3.2-3 16.8 0 20',zaino:'M6 8a6 6 0 0 1 12 0v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM9 8V5a3 3 0 0 1 6 0v3M6 13h12M10 13v3h4v-3'};
+const CORTO={gruppo:'Gruppo',mondo:'Mondo'};
+const SEZ=[['home','Home'],['gruppo','Il gruppo'],['cronaca','Cronaca'],['persone','Persone'],['luoghi','Luoghi'],['mondo','Il mondo'],['zaino','Zaino']];
+const ULT=DATI.sessioni.length-1;
+let pila=[];
+const POS={rei:'52% 22%',karl:'62% 28%',nikla:'82% 28%',zoraya:'22% 26%'};
+const fondo=(src,forte,st)=>{const bg=$('#bg');bg.classList.toggle('forte',forte===1);bg.classList.toggle('chiaro',forte===2);const o=bg.querySelector('img');if(o&&o.getAttribute('src')===src&&(o.getAttribute('style')||'')===(st||''))return;bg.innerHTML=src?`<img src="${src}" alt="" onerror="this.remove()"${st?` style="${st}"`:''}>`:''};
+const card=(k,extra)=>{const e=E[k];return `<button class="card" data-k="${k}">${IM(e.img,e.pos)}<span class="tt">${esc(e.nome)}${extra||e.sub?`<small>${esc(extra||e.sub)}</small>`:''}</span></button>`};
+
+const V={
+home(){
+ const s=DATI.sessioni[ULT];fondo('img/home/furiosa-e-i-quattro.webp',2,'object-position:62% 28%');
+ const recenti=citati(testoS(DATI.sessioni[ULT])+' '+testoS(DATI.sessioni[ULT-1])+' '+testoS(DATI.sessioni[ULT-2]),30).filter(k=>k.startsWith('png')||k.startsWith('otto')).slice(0,6);
+ return `<section class="scena"><p class="pre">Campagna in corso · Libro Primo</p><h1>Furiosa</h1><p class="qua">${esc(DATI.dove.replace(/\s*\([^)]*\)/g,'').split('.')[0])}.</p>
+ <div class="azioni"><a class="btn w" href="#cronaca-${ULT}">Ultima sessione: ${esc(s.titolo)}</a><a class="btn" href="#gruppo">Il gruppo</a></div></section>
+ <section class="fila"><h2>I quattro</h2><div class="griglia">${DATI.pg.map(p=>`<a class="card" href="#gruppo-${p.id}">${IM(p.img,POS[p.id])}<span class="tt">${esc(p.nome.split(' ')[0])}<small>${esc(p.tag[0]||'')}</small></span></a>`).join('')}</div></section>
+ <section class="fila"><h2>Incontrati di recente <a href="#persone">Tutte le persone</a></h2><div class="griglia">${recenti.map(k=>card(k)).join('')}</div></section>
+ <section class="fila"><h2>Il viaggio <a href="#luoghi">Tutti i luoghi</a></h2><div class="griglia">${['larasha','sole-velato','pozdefer','spinaferma','tempio'].map(id=>card('luogo:'+id)).join('')}</div></section>
+ <section class="fila"><h2>Consulta</h2><div class="griglia">
+  <a class="tessera" href="#cronaca-${ULT}"><b>Cronaca</b><small>${DATI.sessioni.length} sessioni, dal Prologo a Spinaferma</small></a>
+  <a class="tessera" href="#zaino"><b>Zaino</b><small>${DATI.inventario.oggetti.length} oggetti, chi li porta, la borsa comune</small></a>
+  <a class="tessera" href="#mondo"><b>Il mondo</b><small>Le Sei Madri, Furiosa, i popoli, le monete</small></a>
+  <a class="tessera" href="#persone"><b>Persone</b><small>${DATI.png.length} personaggi incontrati, più gli Otto Raggi</small></a>
+ </div></section>`},
+gruppo(id){
+ if(!id){fondo('img/home/furiosa-e-i-quattro.webp',1,'object-position:50% 30%');return `<div class="titolo"><p class="pre">Il gruppo</p><h1>I quattro</h1></div><div class="lettura" style="margin:10px 0 24px">${par(DATI.filo)}</div><div class="griglia l">${DATI.pg.map(p=>`<a class="card" href="#gruppo-${p.id}">${IM(p.img,POS[p.id])}<span class="tt">${esc(p.nome)}<small>Giocata da ${esc(p.giocatore)}</small></span></a>`).join('')}</div>`}
+ const [pid,diario]=id.split('-');const p=DATI.pg.find(x=>x.id===pid);if(!p)return V.home();
+ if(diario==='diario')return V.diario(p);
+ fondo(p.img,0,p.id==='zoraya'?'transform:scaleX(-1);object-position:78% 26%':`object-position:${POS[p.id]}`);
+ return `<section class="scena"><p class="pre">Giocata da ${esc(p.giocatore)}</p><h1>${esc(p.nome)}</h1><div class="tags"><span>${esc(p.ruolo)}</span></div><div class="azioni"><a class="btn" href="#gruppo-${p.id}-diario">Il diario di ${esc(p.nome.split(' ')[0])}</a></div></section>
+ <div class="lettura"><h3>Che cosa sa il gruppo</h3><ul>${p.noto.map(x=>`<li>${link(x,'pg:'+p.id)}</li>`).join('')}</ul></div>`},
+diario(p){
+ fondo(p.img,1,`object-position:${POS[p.id]}`);const v=DATI.pv[p.id];const ok=sessionStorage.getItem('apri-'+p.id);
+ if(!ok)return `<div class="tenda"><p class="pre">Il punto di vista</p><h1>Il diario di ${esc(p.nome.split(' ')[0])}</h1><p>Qui ci sono la storia personale, i ricordi, i sogni e le cose che sa solo ${esc(p.nome.split(' ')[0])}. Gli altri non le hanno sentite al tavolo: aprilo solo se sei tu a giocarla.</p><div class="azioni"><button class="btn w" data-apri="${p.id}">Apri il diario</button><a class="btn" href="#gruppo-${p.id}">Torna indietro</a></div></div>`;
+ const pers=[['Chi è',p.descrizione],['La sua storia',p.storia],['Note',p.note]].filter(x=>x[1]);
+ return `<div class="titolo"><p class="pre">Il diario</p><h1>${esc(p.nome.split(' ')[0])}</h1><p class="qua" style="margin-top:10px">${esc(v.sottotitolo)}</p></div><div class="lettura">${pers.map(([t,x],i)=>`<details class="ap"${i===0?' open':''}><summary>${t}</summary><div>${par(x,'pg:'+p.id)}</div></details>`).join('')}${v.sezioni.map((s,i)=>`<details class="ap"><summary>${esc(s.titolo)}</summary><div>${par(s.testo,'pg:'+p.id)}</div></details>`).join('')}</div>`},
+cronaca(n){
+ n=Math.max(0,Math.min(ULT,n==null||n===''?ULT:+n));const s=DATI.sessioni[n];fondo(s.img);
+ const cit=citati(testoS(s),20);const volti=[...cit.filter(k=>!k.startsWith('luogo')&&!k.startsWith('mondo')),...cit.filter(k=>k.startsWith('luogo'))].slice(0,6);
+ return `<div class="cr"><section class="scena"><p class="pre">${esc(s.data)}</p><h1>${esc(s.titolo)}</h1><p class="qua">${esc(s.luogo.replace('Terra Amata / dintorni','Tresil, la Città Vecchia'))}</p><ul class="fatti">${s.eventi.slice(0,4).map(e=>`<li>${link(e)}</li>`).join('')}</ul>
+ <div class="azioni"><a class="btn w" href="#racconto">Leggi il racconto</a>${n>0?`<a class="btn" href="#cronaca-${n-1}" aria-label="Sessione precedente">←</a>`:''}${n<ULT?`<a class="btn" href="#cronaca-${n+1}" aria-label="Sessione successiva">→</a>`:''}</div></section>
+ ${volti.length?`<div class="volti">${volti.map(k=>card(k,' ')).join('')}</div>`:''}</div>
+ <nav id="dock" aria-label="Sessioni">${DATI.sessioni.map((x,i)=>`<a href="#cronaca-${i}" aria-current="${i===n}" title="${esc(x.titolo)}">${IM(x.img)}<span>${esc(x.data)}</span></a>`).join('')}</nav>
+ <div class="lettura racconto" id="racconto"><h3>Il racconto</h3>${par(s.riassunto)}${s.eventi.length>4?`<h3>Che cosa è successo</h3><ul>${s.eventi.map(e=>`<li>${link(e)}</li>`).join('')}</ul>`:''}
+ ${s.oggetti.length?`<details class="ap"><summary>Oggetti</summary><div><ul>${s.oggetti.map(o=>`<li><b>${esc(o.nome)}</b>${o.note?` · ${link(o.note)}`:''}</li>`).join('')}</ul></div></details>`:''}
+ ${s.economia.length?`<details class="ap"><summary>Soldi</summary><div><ul>${s.economia.map(o=>`<li>${link(o.desc)} <b>${esc(o.importo||'')}</b></li>`).join('')}</ul></div></details>`:''}
+ ${s.approfondimenti.map(a=>`<details class="ap"><summary>${esc(a.titolo)}</summary><div>${par(a.testo)}</div></details>`).join('')}</div>`},
+persone(f){
+ fondo('img/luoghi/tresil.webp',1);const G=['Tutti','Tresil','Larasha','La carovana','Il viaggio','Gli Otto Raggi','Compagni'];f=G[+f]||'Tutti';
+ const ks=Object.keys(E).filter(k=>(k.startsWith('png:')||k.startsWith('otto:'))&&(f==='Tutti'||E[k].tipo===f));
+ return `<div class="titolo"><p class="pre">Chi avete incontrato</p><h1>Persone</h1></div><div class="pill">${G.map(g=>`<button data-f="${G.indexOf(g)}" aria-pressed="${g===f}">${g}</button>`).join('')}</div>
+ ${f==='Tutti'||f==='Gli Otto Raggi'?`<div class="griglia l" style="margin-bottom:12px">${card('otto','Il vecchio gruppo di Ados')}</div>`:''}<div class="griglia">${ks.map(k=>card(k)).join('')}</div>`},
+luoghi(){
+ fondo('img/mondo/mappa.jpg',1);
+ return `<div class="titolo"><p class="pre">Dove siete stati</p><h1>Luoghi</h1></div><div class="griglia l">${LUOGHI.map(l=>card('luogo:'+l.id)).join('')}</div>`},
+mondo(){
+ fondo('img/mondo/sei-madri.webp');
+ return `<section class="scena"><p class="pre">Kaelvaran</p><h1>Il mondo</h1><p class="qua">Quello che si racconta, e quello che avete visto con i vostri occhi.</p></section>
+ <section class="fila"><h2>All'inizio</h2><div class="griglia l">${['sei-madri','furiosa','frammenti','mappa'].map(id=>card('mondo:'+id)).join('')}</div></section>
+ <section class="fila"><h2>I popoli</h2><div class="griglia l">${['ferromarchi','varlmenn','shizenka','solnari'].map(id=>card('mondo:'+id,MONDO.find(m=>m.id===id).sub.split(' · ')[0])).join('')}</div></section>
+ <section class="fila"><h2>Le cose di tutti i giorni</h2><div class="griglia l">${card('mondo:monete')}</div></section>`},
+zaino(chi){
+ fondo('img/zaino/copertina.webp');const I=DATI.inventario;const P=I.portatori;chi=chi&&P.some(p=>p.id===chi)?chi:'tutti';
+ const og=I.oggetti.filter(o=>chi==='tutti'||o.chi===chi);
+ const nomeP=id=>(P.find(p=>p.id===id)||{nome:id}).nome;
+ return `<section class="scena" style="min-height:52vh"><p class="pre">Quello che portate</p><h1>Zaino</h1></section>
+ <section class="fila"><h2>Oggetti speciali</h2><div class="griglia">${SPECIALI.map(o=>card('ogg:'+o.id,' ')).join('')}</div></section>
+ <section class="fila"><h2>Il denaro <a href="#" data-k="mondo:monete">Come funzionano le monete</a></h2><div class="borsa">${I.denaro.map(d=>`<div><small>${esc(d.nome)}</small><b>${esc(d.cifra)}</b></div>`).join('')}</div></section>
+ <section class="fila"><h2>Chi porta cosa</h2><div class="pill">${[['tutti','Tutti'],...P.map(p=>[p.id,p.nome])].map(([id,n])=>`<button data-z="${id}" aria-pressed="${id===chi}">${esc(n)}</button>`).join('')}</div>
+ <div class="box"><table class="tab"><thead><tr><th>Oggetto</th><th>Chi</th><th>Tipo</th><th>Stato</th></tr></thead><tbody>${og.map(o=>`<tr><td>${esc(o.nome)}${o.note?`<small>${esc(o.note)}</small>`:''}</td><td>${esc(nomeP(o.chi))}</td><td>${esc(o.cat||'')}</td><td>${o.stato?`<span class="st ${esc(o.stato)}">${esc(o.stato)}</span>`:''}</td></tr>`).join('')}</tbody></table></div></section>`}
+};
+
+/* ---------- scheda laterale ---------- */
+const scheda=()=>{const el=$('#sch');const k=pila[pila.length-1];if(!k){el.hidden=true;return}const e=E[k];
+ const coll=citati([e.nome,typeof e.body==='function'?e.body().replace(/<[^>]+>/g,' '):''].join(' '),8).filter(x=>x!==k);
+ const sess=compare(k).slice(-8);
+ el.className=e.img?'':'t';el.hidden=false;
+ el.innerHTML=`<div class="foto">${e.img?`<img src="${e.img}" alt="" onerror="this.parentNode.style.height='0';this.remove()">`:''}</div>${pila.length>1?'<button class="x i" data-ind aria-label="Scheda precedente">←</button>':''}<button class="x c" data-chiudi aria-label="Chiudi">✕</button>
+ <div class="corpo" tabindex="0"><div><p class="pre" style="font-size:15px">${esc(e.sub||e.tipo)}</p><h2>${esc(e.nome)}</h2></div>${e.body()}
+ ${coll.length?`<h3>Collegati</h3><div class="chip">${coll.map(c=>`<button data-k="${c}"><i>${IM(E[c].img)}</i>${esc(E[c].nome)}</button>`).join('')}</div>`:''}
+ ${sess.length?`<h3>Compare in</h3><div class="chip">${sess.map(s=>`<a class="s" href="#cronaca-${s.n}">${esc(s.data)} · ${esc(s.titolo)}</a>`).join('')}</div>`:''}</div>`;
+ el.querySelector('.corpo').scrollTop=0};
+const apri=k=>{if(!E[k])return;if(pila[pila.length-1]!==k)pila.push(k);scheda()};
+const chiudi=()=>{pila=[];scheda()};
+
+/* ---------- navigazione ---------- */
+const vai=()=>{const h=location.hash.slice(1)||'home';if(h==='racconto')return;const [s,...r]=h.split('-');const sez=V[s]&&s!=='diario'?s:'home';
+ $('#sez').innerHTML=SEZ.map(([k,n])=>`<a href="#${k}" aria-current="${k===sez?'page':'false'}">${n}</a>`).join('');
+ $('#tab').innerHTML=SEZ.map(([k,n])=>`<a href="#${k}" aria-current="${k===sez?'page':'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k]}"/></svg>${CORTO[k]||n}</a>`).join('');
+ $('#app').innerHTML=V[sez](r.join('-')||undefined);chiudi();
+ if(sez==='cronaca'){const d=$('#dock'),a=d&&d.querySelector('[aria-current=true]');if(a)d.scrollTo({left:a.offsetLeft-d.clientWidth/2+110})}
+ scrollTo(0,0)};
+addEventListener('hashchange',vai);
+
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!e.target.closest('#cerca'))$('#ris').hidden=true;if(!b)return;const d=b.dataset;
+ if(b.getAttribute('href')==='#racconto'){e.preventDefault();$('#racconto').scrollIntoView({behavior:'smooth'});return}
+ if(d.k){e.preventDefault();if(!b.closest('#sch'))pila=[];apri(d.k)}
+ else if('chiudi' in d)chiudi();else if('ind' in d){pila.pop();scheda()}
+ else if(d.f)location.hash='persone-'+d.f;
+ else if(d.z)location.hash='zaino-'+d.z;
+ else if(d.apri){sessionStorage.setItem('apri-'+d.apri,'1');vai()}
+ else if(d.r!=null){const x=TRO[d.r];$('#q').value='';$('#ris').hidden=true;x.go()}});
+
+/* ---------- ricerca ---------- */
+const no=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const IDX=[...Object.values(E).map(e=>({n:e.nome,w:e.tipo,img:e.img,h:no(e.nome+' '+e.alias.join(' ')+' '+e.body().replace(/<[^>]+>/g,' ')),go:()=>{pila=[];apri(e.k)}})),
+ ...DATI.sessioni.map(s=>({n:s.titolo,w:s.data,img:s.img,h:no(testoS(s)),go:()=>location.hash='cronaca-'+s.n})),
+ ...DATI.inventario.oggetti.map(o=>({n:o.nome,w:'Zaino',img:'',h:no(o.nome+' '+(o.note||'')),go:()=>location.hash='zaino-'+o.chi}))];
+let TRO=[];
+$('#q').addEventListener('input',()=>{const q=no($('#q').value.trim());$('#ris').hidden=!q;if(!q)return;
+ TRO=IDX.map(x=>[no(x.n).startsWith(q)?0:no(x.n).includes(q)?1:x.h.includes(q)?2:9,x]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).slice(0,9).map(x=>x[1]);
+ $('#ris').innerHTML=TRO.map((x,i)=>`<button data-r="${i}"><i>${IM(x.img)}</i><span><b>${esc(x.n)}</b><small>${esc(x.w)}</small></span></button>`).join('')||'<p>Nessun risultato.</p>'});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&TRO[0]){const x=TRO[0];$('#q').value='';$('#ris').hidden=true;$('#q').blur();x.go()}if(e.key==='Escape'){$('#q').value='';$('#ris').hidden=true;$('#q').blur()}});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+ if(e.key==='/'){e.preventDefault();$('#q').focus()}
+ else if(e.key==='Escape'&&pila.length)chiudi();
+ else if(location.hash.startsWith('#cronaca')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const n=+(location.hash.split('-')[1]??ULT);location.hash='cronaca-'+Math.max(0,Math.min(ULT,n+(e.key==='ArrowRight'?1:-1)))}});
+
+/* ---------- schermo intero ---------- */
+const avviso=t=>{const a=$('#avviso');a.textContent=t;a.hidden=false;clearTimeout(avviso.t);avviso.t=setTimeout(()=>a.hidden=true,6000)};
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone)$('#pieno').hidden=true;
+const pieno=async()=>{const d=document,el=d.documentElement;
+ try{if(d.fullscreenElement||d.webkitFullscreenElement){await(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
+  const f=el.requestFullscreen||el.webkitRequestFullscreen;if(!f)throw 0;await f.call(el)}
+ catch(e){avviso(/iPhone|iPad|iPod/.test(navigator.userAgent)?'Su iPhone e iPad: tocca Condividi, poi «Aggiungi alla schermata Home». Da lì l\'archivio si apre a schermo intero.':'Questo browser non permette lo schermo intero qui. Apri l\'archivio in una scheda a sé e riprova.')}};
+$('#pieno').addEventListener('click',pieno);
+document.addEventListener('keydown',e=>{if(e.target.tagName!=='INPUT'&&(e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey)pieno()});
+$('#piede').textContent='Archivio dei giocatori · aggiornato al '+DATI.aggiornato.split('-').reverse().join('/');
+vai();
+})();
+</script>
+</body>
+</html>
