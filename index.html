@@ -194,6 +194,15 @@ footer{position:relative;z-index:1;padding:0 40px 40px;color:var(--t3);font-size
  .griglia{grid-template-columns:repeat(2,minmax(0,1fr))}.griglia.l{grid-template-columns:minmax(0,1fr)}.card{height:150px}
 }
 @media(max-width:900px){#bg{overflow:hidden}#bg.chiaro img{object-position:50% 0!important;top:11vh;-webkit-mask-image:linear-gradient(180deg,transparent,#000 9vh);mask-image:linear-gradient(180deg,transparent,#000 9vh)}#bg.chiaro::after{background:linear-gradient(0deg,rgba(5,6,8,1),rgba(5,6,8,.6) 42%,rgba(5,6,8,0) 66%),linear-gradient(180deg,rgba(5,6,8,.6),rgba(5,6,8,0) 12%)}}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(3,4,6,.96);display:flex;overflow:auto;animation:fi .25s;overscroll-behavior:contain}
+#lb[hidden]{display:none}
+#lb img{margin:auto;display:block;max-width:100vw;max-height:100vh;object-fit:contain;cursor:zoom-in}
+#lb.z img{max-width:none;max-height:none;cursor:zoom-out}
+#lb .lbx{position:fixed;z-index:2;top:calc(14px + env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:23px;background:rgba(5,6,8,.8);border:1px solid rgba(255,255,255,.18);font-size:18px}
+#lb p{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));text-align:center;color:#d5d8df;font-size:15px;pointer-events:none;text-shadow:0 1px 6px #000}
+#sch .foto{overflow:hidden}#sch .foto img{cursor:zoom-in}
+#sch .foto .zz{position:absolute;right:14px;bottom:14px;z-index:2;width:40px;height:40px;border-radius:20px;background:rgba(5,6,8,.72);display:grid;place-items:center}
+#sch .foto .zz svg{width:19px;height:19px}
 </style>
 </head>
 <body>
@@ -210,6 +219,7 @@ footer{position:relative;z-index:1;padding:0 40px 40px;color:var(--t3);font-size
 <main id="app"></main>
 <footer id="piede"></footer>
 <aside id="sch" hidden aria-label="Scheda"></aside>
+<div id="lb" hidden role="dialog" aria-label="Immagine ingrandita"></div>
 <script src="dati.js"></script>
 <script src="novita.js" onerror="window.NOVITA=[];window.CONFIG={}"></script>
 <script>
@@ -257,7 +267,7 @@ const MONDO=[
  ['sei-madri','Le Sei Madri','Chi ha fatto il mondo','img/mondo/sei-madri.webp',`<p>Plasmarono il mondo a mani nude. Disubbidirono a Ithar e lo chiusero fuori dalla creazione.</p><p>La gente non le venera: le ricorda. Di loro restano le Scintille Divine.</p>`,['Sei Madri','Sei Figlie','Ithar']],
  ['furiosa','Furiosa','La furia contro la morte','img/mondo/furiosa.webp',`<p>Una donna alta tre metri e mezzo, con una corona di spine, coperta di sangue non suo. Ai quattro ha chiesto una cosa sola: «Ricomponetemi».</p><p>A ciascuno ha offerto un dono e una libertà.</p>`,['Furiosa']],
  ['frammenti','I frammenti','Vetri che non sono vetri','img/mondo/frammenti.webp',`<p>Otto schegge trovate dagli Otto Raggi in un tempio molto a est e divise per scherzo, una a testa, come souvenir.</p><p>«Siamo noi i frammenti? È questa la chiave?» Zoraya l'ha chiesto a Furiosa. Lei si è morsa le labbra, e non ha risposto.</p>`,['frammenti','frammento']],
- ['mappa','La mappa del mondo','Kaelvaran','img/mondo/mappa.jpg',`<p>Kaelvaran e i suoi continenti: Solambar, Ferrath, Varlhavn, Shizen-Do.</p>`,['Kaelvaran']],
+ ['mappa','La mappa del mondo','Kaelvaran','img/mondo/kaelvaran.webp',`<p>Kaelvaran e i suoi continenti: Solambar, Ferrath, Varlhavn, Shizen-Do.</p>`,['Kaelvaran']],
  ['ferromarchi','I Ferromarchi','Ferrath · «Ogni ingranaggio ricorda. Ogni leva giudica.»','img/mondo/ferromarchi.webp',`<p>Il popolo delle officine e della procedura. La magia per loro è un'anomalia da regolare per legge; alla nascita si costruisce il primo oggetto del bambino, alla morte si smontano i suoi attrezzi.</p><p>Si dice «Mastro» davanti al nome di chi sa un mestiere. Sono Ferromarchi Nikla e la famiglia di Karl.</p>`,['Ferromarchi','Ferrath']],
  ['varlmenn','I Varlmenn','Varlhavn · «La memoria è l\'unica fortezza che nessuno può espugnare.»','img/mondo/varlmenn.webp',`<p>Valli fredde, manieri di pietra, laghi. Casate, giuramenti e duelli d'onore, anche di poesia. Le anime dei morti vegliano i vivi.</p><p>Chi onora casata, antenati e giuramenti, si dice, può restare in piedi dopo essere stato trafitto e parlare a un morto.</p>`,['Varlmenn','Varlhavn']],
  ['shizenka','Gli Shizenka','Shizen-Do · «Il gesto che non tradisce è già una preghiera.»','img/mondo/shizenka.webp',`<p>Montagne sacre, nebbie, giardini cerimoniali. La loro magia sta nel gesto: rotoli e sequenze eseguite alla perfezione.</p><p>Sugli altari di Tresil le offerte shizenka non le tocca nessuno.</p>`,['Shizenka','Shizen-Do']],
@@ -351,7 +361,7 @@ persone(f){
  return `<div class="titolo"><p class="pre">Chi avete incontrato</p><h1>Persone</h1></div><div class="pill">${G.map(g=>`<button data-f="${G.indexOf(g)}" aria-pressed="${g===f}">${g}</button>`).join('')}</div>
  ${f==='Tutti'||f==='Gli Otto Raggi'?`<div class="griglia l" style="margin-bottom:12px">${card('otto','Il vecchio gruppo di Ados')}</div>`:''}<div class="griglia">${ks.map(k=>card(k)).join('')}</div>`},
 luoghi(){
- fondo('img/mondo/mappa.jpg',1);
+ fondo('img/mondo/kaelvaran.webp',1);
  return `<div class="titolo"><p class="pre">Dove siete stati</p><h1>Luoghi</h1></div><div class="griglia l">${LUOGHI.map(l=>card('luogo:'+l.id)).join('')}</div>`},
 mondo(){
  fondo('img/mondo/sei-madri.webp');
@@ -394,7 +404,7 @@ const scheda=()=>{const el=$('#sch');const k=pila[pila.length-1];if(!k){el.hidde
  const coll=citati([e.nome,typeof e.body==='function'?e.body().replace(/<[^>]+>/g,' '):''].join(' '),8).filter(x=>x!==k);
  const sess=compare(k).slice(-8);
  el.className=e.img?'':'t';el.hidden=false;
- el.innerHTML=`<div class="foto">${e.img?`<img src="${e.img}" alt="" onerror="this.parentNode.style.height='0';this.remove()">`:''}</div>${pila.length>1?'<button class="x i" data-ind aria-label="Scheda precedente">←</button>':''}<button class="x c" data-chiudi aria-label="Chiudi">✕</button>
+ el.innerHTML=`<div class="foto">${e.img?`<img src="${e.img}" alt="" onerror="this.parentNode.style.height='0';this.remove()"><button class="zz" data-zoom aria-label="Ingrandisci immagine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>`:''}</div>${pila.length>1?'<button class="x i" data-ind aria-label="Scheda precedente">←</button>':''}<button class="x c" data-chiudi aria-label="Chiudi">✕</button>
  <div class="corpo" tabindex="0"><div><p class="pre" style="font-size:15px">${esc(e.sub||e.tipo)}</p><h2>${esc(e.nome)}</h2></div>${e.body()}
  ${coll.length?`<h3>Collegati</h3><div class="chip">${coll.map(c=>`<button data-k="${c}"><i>${IM(E[c].img)}</i>${esc(E[c].nome)}</button>`).join('')}</div>`:''}
  ${sess.length?`<h3>Compare in</h3><div class="chip">${sess.map(s=>`<a class="s" href="#cronaca-${s.n}">${esc(s.data)} · ${esc(s.titolo)}</a>`).join('')}</div>`:''}</div>`;
@@ -439,6 +449,18 @@ document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
  if(e.key==='/'){e.preventDefault();$('#q').focus()}
  else if(e.key==='Escape'&&pila.length)chiudi();
  else if(location.hash.startsWith('#cronaca')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const n=+(location.hash.split('-')[1]??ULT);location.hash='cronaca-'+Math.max(0,Math.min(ULT,n+(e.key==='ArrowRight'?1:-1)))}});
+
+/* ---------- immagini ingrandite ---------- */
+const lbChiudi=()=>{const l=$('#lb');l.hidden=true;l.innerHTML='';l.className=''};
+const lbApri=(src,cap)=>{if(!src)return;const l=$('#lb');l.className='';l.innerHTML=`<img src="${src}" alt="${esc(cap||'')}"><button class="lbx" data-lbx aria-label="Chiudi">✕</button>${cap?`<p>${esc(cap)}</p>`:''}`;l.hidden=false;l.scrollTo(0,0);
+ const im=l.querySelector('img');im.addEventListener('click',ev=>{ev.stopPropagation();const r=im.getBoundingClientRect(),fx=(ev.clientX-r.left)/r.width,fy=(ev.clientY-r.top)/r.height;
+  if(l.classList.contains('z')){l.classList.remove('z');im.style.width='';l.scrollTo(0,0);return}
+  const w=Math.max(r.width*2.2,Math.min(im.naturalWidth,innerWidth*1.2));l.classList.add('z');im.style.width=w+'px';
+  requestAnimationFrame(()=>l.scrollTo(fx*im.offsetWidth-innerWidth/2,fy*im.offsetHeight-innerHeight/2))})};
+document.addEventListener('click',e=>{
+ if(e.target.closest('#lb')){if(e.target.closest('[data-lbx]')||e.target.id==='lb')lbChiudi();e.stopImmediatePropagation();return}
+ if(e.target.closest('#sch .foto img,#sch .foto [data-zoom]')){e.stopImmediatePropagation();const im=$('#sch .foto img');if(im)lbApri(im.getAttribute('src'),$('#sch h2')?.textContent);return}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lb').hidden){e.stopImmediatePropagation();lbChiudi()}},true);
 
 /* ---------- schermo intero ---------- */
 const avviso=t=>{const a=$('#avviso');a.textContent=t;a.hidden=false;clearTimeout(avviso.t);avviso.t=setTimeout(()=>a.hidden=true,6000)};
