@@ -16,7 +16,8 @@ var NOVITA = [
     testo: "Gli Otto Raggi di Kesper hanno finalmente un volto ciascuno, e Tresil si mostra in due vedute nuove: dal mare e dalle scale della Città Vecchia.",
     voci: [
       { testo: 'Il cammino: il viaggio giorno per giorno, da Tresil al tempio', k: '#cammino' },
-      { testo: 'Le immagini delle schede si ingrandiscono: basta toccarle', k: '#luoghi' },
+      { testo: 'Le immagini si ingrandiscono: basta toccare la foto di una scheda, o «Guarda l\'immagine» nelle sessioni e nelle pagine dei personaggi', k: '#cronaca-15' },
+      { testo: 'Sfondi più luminosi: ogni immagine si vede meglio dietro le pagine', k: '#cronaca-3' },
       { testo: 'Fonte Verde, la notte della processione', k: 'luogo:fonte-verde' },
       { testo: 'L\'albero nero, nuovo fra i luoghi', k: 'luogo:albero-nero' },
       { testo: 'Il villaggio dei villici, all\'alba', k: 'luogo:villaggio' },
