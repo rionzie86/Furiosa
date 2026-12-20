@@ -203,6 +203,19 @@ footer{position:relative;z-index:1;padding:0 40px 40px;color:var(--t3);font-size
 #sch .foto{overflow:hidden}#sch .foto img{cursor:zoom-in}
 #sch .foto .zz{position:absolute;right:14px;bottom:14px;z-index:2;width:40px;height:40px;border-radius:20px;background:rgba(5,6,8,.72);display:grid;place-items:center}
 #sch .foto .zz svg{width:19px;height:19px}
+.cam{position:relative;max-width:860px;margin:6px 0 40px}
+.cam::before{content:"";position:absolute;left:91px;top:40px;bottom:30px;width:2px;background:linear-gradient(180deg,rgba(255,196,192,.05),rgba(255,196,192,.35) 6%,rgba(255,196,192,.35) 94%,rgba(255,196,192,.05))}
+.cam h2{margin:34px 0 12px 112px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.tap{display:grid;grid-template-columns:78px 1fr;gap:28px;align-items:start}
+.tap .g{text-align:right;padding-top:12px}.tap .g b{display:block;font-size:28px;font-weight:600;letter-spacing:-.04em;line-height:1;white-space:nowrap}.tap .g small{display:block;margin-top:5px;font-size:13px;color:var(--t3)}
+.tap .c{position:relative;display:flex;gap:14px;align-items:flex-start;margin-bottom:10px;padding:10px 16px 12px 10px;border-radius:18px;background:rgba(14,16,21,.82);border:1px solid rgba(255,255,255,.08)}
+.tap .c::before{content:"";position:absolute;left:-20px;top:22px;width:10px;height:10px;border-radius:5px;background:#ffc4c0;box-shadow:0 0 0 4px rgba(5,6,8,.9)}
+.tap i{position:relative;flex:none;display:block;width:104px;height:68px;border-radius:12px;overflow:hidden;background:#7d1424}
+.tap .ti{flex:none;padding:0;border:0;background:none;cursor:pointer}
+.tap .t{min-width:0}.tap .t b{display:block;font-size:17px;font-weight:600}.tap .t p{margin:3px 0 6px;font-size:15px;color:var(--t2)}
+.tap .l{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.tap.qui .c{border-color:rgba(255,196,192,.55);background:rgba(60,18,24,.85)}.tap.qui .c::before{background:#fff;box-shadow:0 0 0 4px rgba(5,6,8,.9),0 0 14px 4px rgba(255,140,130,.8)}
+@media(max-width:900px){.cam::before{left:67px}.cam h2{margin-left:84px}.tap{grid-template-columns:56px 1fr;gap:24px}.tap .g b{font-size:17px;letter-spacing:-.05em}.tap .g small{font-size:12px}.tap .c::before{left:-17px}.tap i{width:72px;height:54px}.tap .t b{font-size:16px}.tap .t p{font-size:14px}}
 </style>
 </head>
 <body>
@@ -316,18 +329,54 @@ const POS={rei:'52% 22%',karl:'62% 28%',nikla:'82% 28%',zoraya:'22% 26%'};
 const fondo=(src,forte,st)=>{const bg=$('#bg');bg.classList.toggle('forte',forte===1);bg.classList.toggle('chiaro',forte===2);const o=bg.querySelector('img');if(o&&o.getAttribute('src')===src&&(o.getAttribute('style')||'')===(st||''))return;bg.innerHTML=src?`<img src="${src}" alt="" onerror="this.remove()"${st?` style="${st}"`:''}>`:''};
 const card=(k,extra)=>{const e=E[k];return `<button class="card" data-k="${k}">${NUOVI.has(k)?'<span class="nv">Nuovo</span>':''}${IM(e.img,e.pos)}<span class="tt">${esc(e.nome)}${extra||e.sub?`<small>${esc(extra||e.sub)}</small>`:''}</span></button>`};
 
+const CAMMINO=[
+ ['Tresil, prima di tutto'],
+ ['8','sera','corvo-impiccato','Il Corvo Impiccato','Rei incontra Theris e Kaf. Alla piazzetta della croce i due frammenti diventano uno.',0],
+ ['9','sera','rosa-storta','La Rosa Storta','I quattro si incontrano per la prima volta. Arrivano tre uomini mandati da Ados.',1],
+ ['9→10','notte','rosa-storta','Lo scontro alla Rosa Storta','Gli aggressori si rialzano da morti. Whilliam dà a Karl il guanto di famiglia e racconta degli Otto Raggi.',2],
+ ['Verso Pozzprofond e Fonte Verde'],
+ ['11','','tresil','La partenza','A cavallo verso Pozzprofond. Notte in un villaggio ai margini della foresta: Zoraya impara a cavalcare, la febbre di Karl sale.',3],
+ ['12','pomeriggio','pozzprofond','Pozzprofond','La tomba di Berer, profanata da poco. Nella notte Karl si allontana sotto la pioggia, e Rei lo ferma.',3],
+ ['12→13','notte','fonte-verde','Fonte Verde','La processione silenziosa, il rituale, l\'anello. I quattro incontrano Furiosa.',3],
+ ['13','','villaggio','Il villaggio dei villici','La fine di Lilglia.',4],
+ ['Larasha'],
+ ['14','circa','tana-del-lortone','La strada del bosco e la Tana del Lortone','Un\'isola di pietra passa sopra le loro teste. A Larasha, nella notte, i cavalli schiacciati.',5],
+ ['14','circa, notte','larasha','La notte del Lortone','Il colosso dei pozzi e la figura mascherata. Alla fine il mantello è vuoto.',6],
+ ['Di nuovo a Tresil'],
+ ['15','circa','rosa-storta','Il ritorno da Whilliam','A Tresil a mezzanotte. Alla Rosa Storta Whilliam ascolta tutto, dà a Karl il secondo guanto e mostra la mappa di Refistas.',7],
+ ['15','sera','rosa-dei-venti','La Rosa dei Venti','La taverna degli avventurieri di Horlen, dove li ha mandati Whilliam.',8],
+ ['16','','casa-brenner','Casa Brenner e la lanterna di Lila','Karl ritrova i suoi genitori. Nel pomeriggio Gabbo e la lanterna; Nikla entra nelle Biblioteche.',8],
+ ['16','sera','biblioteche-della-croce','La notte della biblioteca','Ozzie guarisce Karl con uno schiaffo. Nikla resta nei sotterranei, Rei va sui tetti.',10],
+ ['17','pomeriggio','albero-nero','L\'albero nero','Le creature nere in Città Vecchia, Horlen e il suo liuto, il Dorato.',11],
+ ['17','sera','ostrica-bianca','L\'Ostrica Bianca','Miss Eria ingaggia il gruppo come scorta della sua carovana.',12],
+ ['Con la carovana'],
+ ['18','','campo-dei-lupi-muti','La partenza e il campo dei lupi muti','All\'alba fuori dalla Porta Nord. La sera i lupi non si sentono.',13],
+ ['19','','campo-carovana','Le prime montagne','Il campo a un\'ora e mezza da Sole Velato.',13],
+ ['20','','sole-velato','Sole Velato','La canzone delle reti e il vecchio orologio di Ferrath.',14],
+ ['21','','tabernacolo','Il tabernacolo e il ponte di legno','I contorni di colore di Karl, il sigillo di Nikla che scalda.',14],
+ ['21','sera','casa-nel-meleto','La casa nel meleto','La ninna nanna fra i meli e la notte di Mirella.',14],
+ ['Oltre la Torre'],
+ ['22–23','','pozdefer','Pozdefer','Il gruppo saluta la carovana e la supera. Ventiquattro ore di terme.',15],
+ ['23','sera','la-vall','La Vall','L\'ultima cittadina prima della Torre.',15],
+ ['25','circa','torre-est','La Torre Est','Le guardie fanno un cenno, il gruppo passa senza fermarsi.',15],
+ ['26–31','circa','valico','Il valico','Sei giorni di cammino: trappole, turni, il lupo nero nella nebbia, il canto in comune.',15],
+ ['31','circa','spinaferma','Spinaferma','Morti sull\'uscio, un neonato da nutrire, un uomo nel fango che aspetta il nuovo cantore.',15],
+ ['31','circa, notte','sala-del-cristallo','Il tempio a pagoda','Al terzo piano Letizia canta a un cristallo. Siete qui.',15,1]
+];
+
 const V={
 home(){
  const s=DATI.sessioni[ULT];fondo('img/home/furiosa-e-i-quattro.webp',2,'object-position:62% 28%');
  const recenti=citati(testoS(DATI.sessioni[ULT])+' '+testoS(DATI.sessioni[ULT-1])+' '+testoS(DATI.sessioni[ULT-2]),30).filter(k=>k.startsWith('png')||k.startsWith('otto')).slice(0,6);
  return `<section class="scena"><p class="pre">Campagna in corso · Libro Primo</p><h1>Furiosa</h1><p class="qua">${esc(DATI.dove.replace(/\s*\([^)]*\)/g,'').split('.')[0])}.</p>
  <div class="azioni"><a class="btn w" href="#cronaca-${ULT}">Ultima sessione: ${esc(s.titolo)}</a><a class="btn" href="#gruppo">Il gruppo</a></div></section>
- ${(()=>{const c=MEM.get('cronologia',[]).slice(0,6);return c.length?`<section class="fila"><h2>Ripreso da dove eri <a href="#cronologia">Tutta la cronologia</a></h2><div class="log" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">${c.map(voceLog).join('')}</div></section>`:''})()}
+ ${(()=>{const c=MEM.get('cronologia',[]).slice(0,4);return c.length?`<section class="fila"><h2>Ripreso da dove eri <a href="#cronologia">Tutta la cronologia</a></h2><div class="log" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">${c.map(voceLog).join('')}</div></section>`:''})()}
  <section class="fila"><h2>I quattro</h2><div class="griglia">${DATI.pg.map(p=>`<a class="card" href="#gruppo-${p.id}">${IM(p.img,POS[p.id])}<span class="tt">${esc(p.nome.split(' ')[0])}<small>${esc(p.tag[0]||'')}</small></span></a>`).join('')}</div></section>
  <section class="fila"><h2>Incontrati di recente <a href="#persone">Tutte le persone</a></h2><div class="griglia">${recenti.map(k=>card(k)).join('')}</div></section>
  <section class="fila"><h2>Il viaggio <a href="#luoghi">Tutti i luoghi</a></h2><div class="griglia">${['larasha','sole-velato','pozdefer','spinaferma','tempio'].map(id=>card('luogo:'+id)).join('')}</div></section>
  <section class="fila"><h2>Consulta</h2><div class="griglia">
   <a class="tessera" href="#cronaca-${ULT}"><b>Cronaca</b><small>${DATI.sessioni.length} sessioni, dal Prologo a Spinaferma</small></a>
+  <a class="tessera" href="#cammino"><b>Il cammino</b><small>Giorno per giorno, dal Corvo Impiccato al tempio</small></a>
   <a class="tessera" href="#zaino"><b>Zaino</b><small>${DATI.inventario.oggetti.length} oggetti, chi li porta, la borsa comune</small></a>
   <a class="tessera" href="#mondo"><b>Il mondo</b><small>Le Sei Madri, Furiosa, i popoli, le monete</small></a>
   <a class="tessera" href="#persone"><b>Persone</b><small>${DATI.png.length} personaggi incontrati, più gli Otto Raggi</small></a>
@@ -362,7 +411,7 @@ persone(f){
  ${f==='Tutti'||f==='Gli Otto Raggi'?`<div class="griglia l" style="margin-bottom:12px">${card('otto','Il vecchio gruppo di Ados')}</div>`:''}<div class="griglia">${ks.map(k=>card(k)).join('')}</div>`},
 luoghi(){
  fondo('img/mondo/kaelvaran.webp',1);
- return `<div class="titolo"><p class="pre">Dove siete stati</p><h1>Luoghi</h1></div><div class="griglia l">${LUOGHI.map(l=>card('luogo:'+l.id)).join('')}</div>`},
+ return `<div class="titolo"><p class="pre">Dove siete stati</p><h1>Luoghi</h1></div><div class="griglia l" style="margin-bottom:12px"><a class="tessera" href="#cammino"><b>Il cammino</b><small>Il viaggio giorno per giorno, da Tresil al tempio di Spinaferma</small></a></div><div class="griglia l">${LUOGHI.map(l=>card('luogo:'+l.id)).join('')}</div>`},
 mondo(){
  fondo('img/mondo/sei-madri.webp');
  return `<section class="scena"><p class="pre">Kaelvaran</p><h1>Il mondo</h1><p class="qua">Quello che si racconta, e quello che avete visto con i vostri occhi.</p></section>
@@ -379,6 +428,12 @@ zaino(chi){
  <section class="fila"><h2>Chi porta cosa</h2><div class="pill">${[['tutti','Tutti'],...P.map(p=>[p.id,p.nome])].map(([id,n])=>`<button data-z="${id}" aria-pressed="${id===chi}">${esc(n)}</button>`).join('')}</div>
  <div class="box"><table class="tab"><thead><tr><th>Oggetto</th><th>Chi</th><th>Tipo</th><th>Stato</th></tr></thead><tbody>${og.map(o=>`<tr><td>${esc(o.nome)}${o.note?`<small>${esc(o.note)}</small>`:''}</td><td>${esc(nomeP(o.chi))}</td><td>${esc(o.cat||'')}</td><td>${o.stato?`<span class="st ${esc(o.stato)}">${esc(o.stato)}</span>`:''}</td></tr>`).join('')}</tbody></table></div></section>`}
 ,
+cammino(){
+ fondo('img/mondo/kaelvaran.webp',1);
+ return `<div class="titolo"><p class="pre">Giorno per giorno</p><h1>Il cammino</h1></div>
+ <p class="qua" style="margin:6px 0 4px">Le date sono quelle del calendario di gioco, tutte nel Terzo mese. «Circa» vuol dire che il giorno è approssimativo.</p>
+ <div class="cam">${CAMMINO.map(t=>{if(t.length===1)return `<h2>${esc(t[0])}</h2>`;const [g,q,l,nome,testo,n,qui]=t,k='luogo:'+l,e=l&&E[k];
+  return `<div class="tap${qui?' qui':''}"><div class="g"><b>${esc(g)}</b>${q?`<small>${esc(q)}</small>`:''}</div><div class="c">${e?`<button class="ti" data-k="${k}" aria-label="${esc(e.nome)}"><i>${IM(e.img)}</i></button>`:(l?`<i>${IM('img/luoghi/'+l+'.webp')}</i>`:'<i></i>')}<div class="t"><b>${esc(nome)}</b><p>${esc(testo)}</p><span class="l">${e?`<button class="lk" data-k="${k}">Il luogo</button>`:''}<a class="lk" href="#cronaca-${n}">${esc(DATI.sessioni[n].data)}</a></span></div></div></div>`}).join('')}</div>`},
 cronologia(){
  fondo('img/luoghi/tresil-citta-vecchia.webp',1);const c=MEM.get('cronologia',[]);
  return `<div class="titolo"><p class="pre">Solo su questo dispositivo</p><h1>La tua cronologia</h1></div>

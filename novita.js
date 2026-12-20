@@ -15,6 +15,8 @@ var NOVITA = [
     titolo: 'Nuovi ritratti e nuove vedute',
     testo: "Gli Otto Raggi di Kesper hanno finalmente un volto ciascuno, e Tresil si mostra in due vedute nuove: dal mare e dalle scale della Città Vecchia.",
     voci: [
+      { testo: 'Il cammino: il viaggio giorno per giorno, da Tresil al tempio', k: '#cammino' },
+      { testo: 'Le immagini delle schede si ingrandiscono: basta toccarle', k: '#luoghi' },
       { testo: 'Gli Otto Raggi, uno per uno: Ados, Kaf, Refistas, Berer, Elia e Theris', k: 'otto:ados' },
       { testo: 'Wvrewvrol, gran cavaliere della verità raggiante', k: 'png:wvrewvrol' },
       { testo: 'La Rosa Storta', k: 'luogo:rosa-storta' },
