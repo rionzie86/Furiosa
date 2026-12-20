@@ -11,6 +11,23 @@ var CONFIG = {
 
 var NOVITA = [
   {
+    data: '2026-12-20',
+    titolo: 'Nuovi ritratti e nuove vedute',
+    testo: "Gli Otto Raggi di Kesper hanno finalmente un volto ciascuno, e Tresil si mostra in due vedute nuove: dal mare e dalle scale della Città Vecchia.",
+    voci: [
+      { testo: 'Gli Otto Raggi, uno per uno: Ados, Kaf, Refistas, Berer, Elia e Theris', k: 'otto:ados' },
+      { testo: 'Wvrewvrol, gran cavaliere della verità raggiante', k: 'png:wvrewvrol' },
+      { testo: 'La Rosa Storta', k: 'luogo:rosa-storta' },
+      { testo: 'Tresil, dal mare', k: 'luogo:tresil' },
+      { testo: 'Il frammento di Refistas', k: 'ogg:frammento-refistas' },
+      { testo: 'Il colosso dei pozzi', k: 'png:il-colosso-dei-pozzi-il-lortone' },
+      { testo: 'L\'Ostrica Bianca, vista dal porto', k: 'luogo:ostrica-bianca' },
+      { testo: 'Pozdefer e le sue terme', k: 'luogo:pozdefer' },
+      { testo: 'Le Sei Madri e Kaelvaran', k: 'mondo:sei-madri' },
+      { testo: 'Una scena nuova per la notte del Lortone', k: '#cronaca-6' }
+    ]
+  },
+  {
     data: '2026-12-19',
     titolo: 'Il nuovo archivio',
     testo: "L'archivio dei giocatori cambia veste: si consulta anche dal telefono, si mette a schermo intero e si può installare sulla schermata Home. Ogni sessione ha la sua scena, ogni persona e ogni luogo la sua scheda.",

@@ -274,7 +274,7 @@ const E={};
 const addE=(k,o)=>{E[k]=o;o.k=k};
 DATI.pg.forEach(p=>addE('pg:'+p.id,{tipo:'Il gruppo',nome:p.nome.split(' ')[0],full:p.nome,img:p.img,pos:{rei:'52% 22%',karl:'62% 28%',nikla:'82% 28%',zoraya:'22% 26%'}[p.id],sub:'Giocata da '+p.giocatore,alias:[p.nome.split(' ')[0]],body:()=>`<div class="tags"><span>${esc(p.ruolo)}</span></div>${par(p.noto.join('\n'),'pg:'+p.id)}<p><a class="btn" href="#gruppo-${p.id}">Apri la scheda di ${esc(p.nome.split(' ')[0])}</a></p>`}));
 DATI.png.forEach(p=>addE('png:'+p.id,{tipo:p.gruppo,nome:p.nome.replace(/\s*\([^)]*\?\)/,''),img:p.img,sub:p.gruppo,alias:[p.nome,...(ALIAS[p.id]||[])],body:()=>`${p.tag.length?`<div class="tags">${p.tag.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${par(p.descrizione)}${p.storia?`<details class="ap"><summary>Che cosa è successo</summary><div>${par(p.storia)}</div></details>`:''}`}));
-DATI.otto.membri.forEach(m=>{if(Object.values(E).some(x=>x.nome===m.nome))return;addE('otto:'+m.id,{tipo:'Gli Otto Raggi',nome:m.nome,img:m.nome==='Lilglia'?'img/persone/lilglia.webp':'',sub:'Gli Otto Raggi di Kesper',alias:[m.nome],body:()=>`${m.tag?`<div class="tags">${[].concat(m.tag).map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${par(m.testo)}`})});
+DATI.otto.membri.forEach(m=>{if(Object.values(E).some(x=>x.nome===m.nome))return;addE('otto:'+m.id,{tipo:'Gli Otto Raggi',nome:m.nome,img:m.nome==='Lilglia'?'img/persone/lilglia.webp':`img/persone/otto/${m.id}.webp`,sub:'Gli Otto Raggi di Kesper',alias:[m.nome],body:()=>`${m.tag?`<div class="tags">${[].concat(m.tag).map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${par(m.testo)}`})});
 addE('otto',{tipo:'Persone',nome:'Gli Otto Raggi di Kesper',img:DATI.otto.img,sub:'Il vecchio gruppo di Ados',alias:['Otto Raggi'],body:()=>par(DATI.otto.intro)});
 LUOGHI.forEach(l=>addE('luogo:'+l.id,{tipo:'Luoghi',nome:l.nome,img:l.img,sub:l.sub,alias:l.alias,body:()=>par(l.testo)}));
 MONDO.forEach(m=>addE('mondo:'+m.id,{tipo:'Il mondo',nome:m.nome,img:m.img,sub:m.sub,alias:m.alias,body:()=>m.html}));
@@ -365,7 +365,7 @@ zaino(chi){
  <div class="box"><table class="tab"><thead><tr><th>Oggetto</th><th>Chi</th><th>Tipo</th><th>Stato</th></tr></thead><tbody>${og.map(o=>`<tr><td>${esc(o.nome)}${o.note?`<small>${esc(o.note)}</small>`:''}</td><td>${esc(nomeP(o.chi))}</td><td>${esc(o.cat||'')}</td><td>${o.stato?`<span class="st ${esc(o.stato)}">${esc(o.stato)}</span>`:''}</td></tr>`).join('')}</tbody></table></div></section>`}
 ,
 cronologia(){
- fondo('img/luoghi/tresil.webp',1);const c=MEM.get('cronologia',[]);
+ fondo('img/luoghi/tresil-citta-vecchia.webp',1);const c=MEM.get('cronologia',[]);
  return `<div class="titolo"><p class="pre">Solo su questo dispositivo</p><h1>La tua cronologia</h1></div>
  <p class="qua" style="margin:6px 0 18px">Le ultime pagine e schede che hai aperto. Restano su questo telefono o computer: nessun altro le vede.</p>
  ${c.length?`<div class="log" style="max-width:760px">${c.map(voceLog).join('')}</div><div class="azioni" style="margin-top:18px"><button class="btn" data-cancella>Cancella la cronologia</button></div>`:'<div class="lettura">Non hai ancora aperto niente. Comincia dalla <a class="lk" href="#cronaca">Cronaca</a>.</div>'}`},

@@ -800,7 +800,7 @@ const DATI = {
     }
    ],
    "approfondimenti": [],
-   "img": "img/luoghi/tresil.webp"
+   "img": "img/luoghi/sessione-6.webp"
   },
   {
    "n": 7,
@@ -871,7 +871,7 @@ const DATI = {
     }
    ],
    "approfondimenti": [],
-   "img": "img/luoghi/tresil.webp"
+   "img": "img/luoghi/tresil-citta-vecchia.webp"
   },
   {
    "n": 8,
