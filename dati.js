@@ -583,7 +583,7 @@ const DATI = {
    "economia": [],
    "oggetti": [],
    "approfondimenti": [],
-   "img": "img/luoghi/piazzetta-della-croce.webp"
+   "img": "img/luoghi/sessione-0.webp"
   },
   {
    "n": 1,
@@ -603,7 +603,7 @@ const DATI = {
    "economia": [],
    "oggetti": [],
    "approfondimenti": [],
-   "img": "img/luoghi/rosa-storta.webp"
+   "img": "img/luoghi/sessione-1.webp"
   },
   {
    "n": 2,
@@ -630,7 +630,7 @@ const DATI = {
    "economia": [],
    "oggetti": [],
    "approfondimenti": [],
-   "img": "img/luoghi/pozzprofond.webp"
+   "img": "img/persone/otto-raggi.webp"
   },
   {
    "n": 3,
@@ -667,7 +667,7 @@ const DATI = {
     }
    ],
    "approfondimenti": [],
-   "img": "img/luoghi/fonte-verde.webp"
+   "img": "img/luoghi/sessione-3.webp"
   },
   {
    "n": 4,
@@ -696,7 +696,7 @@ const DATI = {
    "economia": [],
    "oggetti": [],
    "approfondimenti": [],
-   "img": "img/luoghi/villaggio.webp"
+   "img": "img/luoghi/sessione-4.webp"
   },
   {
    "n": 5,
@@ -744,7 +744,7 @@ const DATI = {
     }
    ],
    "approfondimenti": [],
-   "img": "img/luoghi/tana-del-lortone.webp"
+   "img": "img/luoghi/sessione-5.webp"
   },
   {
    "n": 6,
@@ -871,7 +871,7 @@ const DATI = {
     }
    ],
    "approfondimenti": [],
-   "img": "img/luoghi/tresil-citta-vecchia.webp"
+   "img": "img/luoghi/sessione-7.webp"
   },
   {
    "n": 8,
@@ -953,7 +953,7 @@ const DATI = {
     }
    ],
    "approfondimenti": [],
-   "img": "img/luoghi/casa-brenner.webp"
+   "img": "img/luoghi/sessione-8.webp"
   },
   {
    "n": 9,
@@ -1140,7 +1140,7 @@ const DATI = {
      "testo": "Dalla sera degli schiaffi Karl vede colorati solo alcuni: le compagne orlate di rosso, Ozzie color paglia, e il suonatore cieco dagli occhi bianchi, sul palchetto della Rosa, di viola. Se si distrae, il contorno torna normale. Nessuno va a parlare con il suonatore."
     }
    ],
-   "img": "img/luoghi/biblioteche-della-croce.webp"
+   "img": "img/luoghi/sessione-10.webp"
   },
   {
    "n": 11,
@@ -1244,7 +1244,7 @@ const DATI = {
      "testo": "Casa di piacere vicino al porto; la padrona è Miss Eria. La carovana parte dal porto la mattina del giorno 18 verso la Torre Est (una settimana o poco più). Il gruppo fa da scorta: un bronzo grande al giorno a testa, pasti esclusi, le ragazze non si toccano. Fra le ragazze Linda (pelle scura) e Sara (bianchissima); alcune vengono dalle montagne sopra le nubi di Shizenka."
     }
    ],
-   "img": "img/luoghi/albero-nero.webp"
+   "img": "img/luoghi/sessione-11.webp"
   },
   {
    "n": 12,
@@ -1320,7 +1320,7 @@ const DATI = {
      "testo": "Nessuna ragazza si apparta senza il suo consenso; ogni accordo passa da lei. Se succede, il gruppo interviene e poi glielo dice. Quando è lei ad accompagnare una ragazza, il gruppo resta al suo posto ma vigila che non diventi violento o costretto. Alla Torre le aspetta una settimana di lavoro per una quarantina di uomini e donne: devono arrivare forti, e senza segni. La paga la dà lei alla fine, se è soddisfatta."
     }
    ],
-   "img": "img/luoghi/ostrica-bianca.webp"
+   "img": "img/luoghi/sessione-12.webp"
   },
   {
    "n": 13,
@@ -1358,7 +1358,7 @@ const DATI = {
    ],
    "oggetti": [],
    "approfondimenti": [],
-   "img": "img/luoghi/sole-velato.webp"
+   "img": "img/luoghi/sessione-13.webp"
   },
   {
    "n": 14,
@@ -1411,7 +1411,7 @@ const DATI = {
     }
    ],
    "approfondimenti": [],
-   "img": "img/luoghi/casa-nel-meleto.webp"
+   "img": "img/luoghi/sessione-14.webp"
   },
   {
    "n": 15,

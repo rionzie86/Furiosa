@@ -17,6 +17,10 @@ var NOVITA = [
     voci: [
       { testo: 'Il cammino: il viaggio giorno per giorno, da Tresil al tempio', k: '#cammino' },
       { testo: 'Le immagini delle schede si ingrandiscono: basta toccarle', k: '#luoghi' },
+      { testo: 'Fonte Verde, la notte della processione', k: 'luogo:fonte-verde' },
+      { testo: 'L\'albero nero, nuovo fra i luoghi', k: 'luogo:albero-nero' },
+      { testo: 'Il villaggio dei villici, all\'alba', k: 'luogo:villaggio' },
+      { testo: 'Nello Zaino: i guanti di Berta, la catena di Rei, l\'inchiostro dello specchietto', k: 'ogg:guanti-di-berta' },
       { testo: 'Gli Otto Raggi, uno per uno: Ados, Kaf, Refistas, Berer, Elia e Theris', k: 'otto:ados' },
       { testo: 'Wvrewvrol, gran cavaliere della verità raggiante', k: 'png:wvrewvrol' },
       { testo: 'La Rosa Storta', k: 'luogo:rosa-storta' },
@@ -28,13 +32,14 @@ var NOVITA = [
       { testo: 'Le Sei Madri e Kaelvaran', k: 'mondo:sei-madri' },
       { testo: 'Una scena nuova per la notte del Lortone', k: '#cronaca-6' },
       { testo: 'Whilliam, un ritratto nuovo', k: 'png:whilliam' },
+      { testo: 'Il suonatore cieco, un ritratto nuovo', k: 'png:il-suonatore-cieco' },
       { testo: 'Furiosa', k: 'mondo:furiosa' },
       { testo: 'I frammenti', k: 'mondo:frammenti' },
       { testo: 'Luoghi nuovi: il Corvo Impiccato', k: 'luogo:corvo-impiccato' },
       { testo: 'Il campo dei lupi muti', k: 'luogo:campo-dei-lupi-muti' },
       { testo: 'Il tabernacolo e il ponte di legno', k: 'luogo:tabernacolo' },
       { testo: 'La sala del cristallo', k: 'luogo:sala-del-cristallo' },
-      { testo: 'Scene nuove per le sessioni 9 e 15', k: '#cronaca-15' }
+      { testo: 'Ogni sessione della Cronaca ha ora la sua scena: dalla piazzetta della croce a Letizia che canta', k: '#cronaca-0' },
     ]
   },
   {
