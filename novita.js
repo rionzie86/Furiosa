@@ -24,7 +24,15 @@ var NOVITA = [
       { testo: 'L\'Ostrica Bianca, vista dal porto', k: 'luogo:ostrica-bianca' },
       { testo: 'Pozdefer e le sue terme', k: 'luogo:pozdefer' },
       { testo: 'Le Sei Madri e Kaelvaran', k: 'mondo:sei-madri' },
-      { testo: 'Una scena nuova per la notte del Lortone', k: '#cronaca-6' }
+      { testo: 'Una scena nuova per la notte del Lortone', k: '#cronaca-6' },
+      { testo: 'Whilliam, un ritratto nuovo', k: 'png:whilliam' },
+      { testo: 'Furiosa', k: 'mondo:furiosa' },
+      { testo: 'I frammenti', k: 'mondo:frammenti' },
+      { testo: 'Luoghi nuovi: il Corvo Impiccato', k: 'luogo:corvo-impiccato' },
+      { testo: 'Il campo dei lupi muti', k: 'luogo:campo-dei-lupi-muti' },
+      { testo: 'Il tabernacolo e il ponte di legno', k: 'luogo:tabernacolo' },
+      { testo: 'La sala del cristallo', k: 'luogo:sala-del-cristallo' },
+      { testo: 'Scene nuove per le sessioni 9 e 15', k: '#cronaca-15' }
     ]
   },
   {

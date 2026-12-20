@@ -226,6 +226,7 @@ const IM=(src,pos)=>src?`<img class="im" src="${src}" alt="" loading="lazy" oner
 /* ---------- contenuti scritti per l'app ---------- */
 const LUOGHI=[
  ['piazzetta-della-croce','La piazzetta della croce','Tresil, Città Vecchia','Quattro case altissime e sbilenche che si rubano il cielo, lastricato grigio scuro e una vecchia croce di pietra consumata. Da qui si sparisce in quattro direzioni, di tetto in tetto.',[]],
+ ['corvo-impiccato','Il Corvo Impiccato','Tresil, Città Vecchia','Una taverna in fondo a un vicolo ripido e buio, con un corvo di ferro appeso a testa in giù sopra la porta. Qui Rei incontrò Theris e Kaf, la sera dell\'8 del Terzo mese.',['Corvo Impiccato']],
  ['tresil','Tresil','La città','La grande città portuale dove tutto è cominciato: la Città Vecchia sulla collina, i Cantieri, il porto, le Biblioteche della Croce. Quattro lingue e quattro popoli nello stesso consiglio.',[]],
  ['rosa-storta','La Rosa Storta','Tresil, Città Vecchia','La locanda di Whilliam. Qui il gruppo ha combattuto la sua prima notte insieme.',['Rosa Storta']],
  ['rosa-dei-venti','La Rosa dei Venti','Tresil, Città Vecchia','La taverna degli avventurieri di Horlen: mappe nautiche alle pareti, un bancone di rovere scuro, una bussola rotta appesa come portafortuna e la bacheca degli incarichi. Horlen non tollera le risse.',['Rosa dei Venti']],
@@ -238,14 +239,17 @@ const LUOGHI=[
  ['larasha','Larasha','Sulla strada per Tresil','Una trentina di case sul margine del bosco, una stazione di posta e sette pozzi: tre allineati a nord, sul confine con la foresta.',['Larasha']],
  ['tana-del-lortone','La Tana del Lortone','Larasha','La locanda costruita, dice la leggenda, sulla tomba del Lortone. Insegna di ferro battuto, dodici tavoli, due camini e un pozzo nell\'aia.',['Tana del Lortone','Lortone']],
  ['campo-carovana','La carovana','Dal 18 al 21 del Terzo mese','I carri dell\'Ostrica Bianca, Madame Corvina, la sergente Marrow e le sue guardie. Quattro giorni di strada verso nord-est.',['carovana']],
+ ['campo-dei-lupi-muti','Il campo dei lupi muti','La sera del 18','Il primo campo della carovana. A quell\'ora i lupi di solito si sentono; quella notte no, e a Tobio il silenzio fa più paura dei predatori. Al fuoco Zoraya ha spiegato per la prima volta il suo canto.',['lupi muti']],
  ['sole-velato','Sole Velato','Ai piedi delle montagne','Il villaggio di montagna dove la carovana si è fermata, poco prima della salita, del tabernacolo e del ponte di legno.',['Sole Velato']],
+ ['tabernacolo','Il tabernacolo e il ponte di legno','La salita, il 21','Sulla strada in salita dopo Sole Velato. Al tabernacolo, per un battito, Karl ha visto un contorno di colore su ogni cosa; sul ponte di legno un sigillo sull\'avambraccio di Nikla ha preso a prudere e a scaldare.',['tabernacolo','ponte di legno']],
  ['casa-nel-meleto','La casa nel meleto','La sera del 21','Una casa in rovina in mezzo a un meleto, dove qualcuno cantava una ninna nanna.',['meleto']],
  ['pozdefer','Pozdefer','Le terme','Ventiquattro ore di terme. Qui Rei ha gustato il cibo per la prima volta.',['Pozdefer','Pozz de Ferr','terme']],
  ['la-vall','La Vall','Il paese dei taglialegna','Taglialegna, minatori, fabbri; piatti di cervo e d\'alce. Il paese delle tre Torri.',['La Vall','La Val']],
  ['torre-est','La Torre Est','Il valico','Le guardie hanno fatto un cenno. Il gruppo è passato senza fermarsi.',['Torre Est']],
  ['valico','Il valico','Sei giorni di cammino','Trappole e turni di guardia, il lupo nero nella nebbia, il canto in comune.',['valico']],
  ['spinaferma','Spinaferma','Il villaggio','Morti sull\'uscio, animali nelle case, un neonato da nutrire e un uomo con la gamba spezzata che aspetta nel fango.',['Spinaferma']],
- ['tempio','Il tempio a pagoda','Sullo sperone sopra Spinaferma','Al terzo piano qualcuno canta a un cristallo sospeso.',['tempio a pagoda','pagoda']]
+ ['tempio','Il tempio a pagoda','Sullo sperone sopra Spinaferma','Al terzo piano qualcuno canta a un cristallo sospeso.',['tempio a pagoda','pagoda']],
+ ['sala-del-cristallo','La sala del cristallo','Il tempio a pagoda, terzo piano','Sotto una luna rossa e sottilissima, al terzo piano del tempio, un cristallo sospeso nell\'aria. Qui cantava Letizia.',['sala del cristallo','cristallo']]
 ].map(([id,nome,sub,testo,alias])=>({id,nome,sub,testo,alias,img:`img/luoghi/${id}.webp`}));
 
 const MONDO=[
@@ -274,7 +278,7 @@ const E={};
 const addE=(k,o)=>{E[k]=o;o.k=k};
 DATI.pg.forEach(p=>addE('pg:'+p.id,{tipo:'Il gruppo',nome:p.nome.split(' ')[0],full:p.nome,img:p.img,pos:{rei:'52% 22%',karl:'62% 28%',nikla:'82% 28%',zoraya:'22% 26%'}[p.id],sub:'Giocata da '+p.giocatore,alias:[p.nome.split(' ')[0]],body:()=>`<div class="tags"><span>${esc(p.ruolo)}</span></div>${par(p.noto.join('\n'),'pg:'+p.id)}<p><a class="btn" href="#gruppo-${p.id}">Apri la scheda di ${esc(p.nome.split(' ')[0])}</a></p>`}));
 DATI.png.forEach(p=>addE('png:'+p.id,{tipo:p.gruppo,nome:p.nome.replace(/\s*\([^)]*\?\)/,''),img:p.img,sub:p.gruppo,alias:[p.nome,...(ALIAS[p.id]||[])],body:()=>`${p.tag.length?`<div class="tags">${p.tag.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${par(p.descrizione)}${p.storia?`<details class="ap"><summary>Che cosa è successo</summary><div>${par(p.storia)}</div></details>`:''}`}));
-DATI.otto.membri.forEach(m=>{if(Object.values(E).some(x=>x.nome===m.nome))return;addE('otto:'+m.id,{tipo:'Gli Otto Raggi',nome:m.nome,img:m.nome==='Lilglia'?'img/persone/lilglia.webp':`img/persone/otto/${m.id}.webp`,sub:'Gli Otto Raggi di Kesper',alias:[m.nome],body:()=>`${m.tag?`<div class="tags">${[].concat(m.tag).map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${par(m.testo)}`})});
+DATI.otto.membri.forEach(m=>{if(Object.values(E).some(x=>x.nome===m.nome))return;addE('otto:'+m.id,{tipo:'Gli Otto Raggi',nome:m.nome,img:`img/persone/otto/${m.id}.webp`,sub:'Gli Otto Raggi di Kesper',alias:[m.nome],body:()=>`${m.tag?`<div class="tags">${[].concat(m.tag).map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${par(m.testo)}`})});
 addE('otto',{tipo:'Persone',nome:'Gli Otto Raggi di Kesper',img:DATI.otto.img,sub:'Il vecchio gruppo di Ados',alias:['Otto Raggi'],body:()=>par(DATI.otto.intro)});
 LUOGHI.forEach(l=>addE('luogo:'+l.id,{tipo:'Luoghi',nome:l.nome,img:l.img,sub:l.sub,alias:l.alias,body:()=>par(l.testo)}));
 MONDO.forEach(m=>addE('mondo:'+m.id,{tipo:'Il mondo',nome:m.nome,img:m.img,sub:m.sub,alias:m.alias,body:()=>m.html}));

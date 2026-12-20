@@ -1051,7 +1051,7 @@ const DATI = {
      "testo": "Accanto all'annuncio del gruppo («Cercasi avventurieri esperti per una spedizione verso Est») ci sono due richieste nuove: mercenari di scorta a una carovana di ragazze, la settimana prossima, verso sud; e una ciurma diretta verso un territorio sconosciuto."
     }
    ],
-   "img": "img/luoghi/casa-brenner.webp"
+   "img": "img/luoghi/sessione-9.webp"
   },
   {
    "n": 10,
@@ -1477,7 +1477,7 @@ const DATI = {
     }
    ],
    "approfondimenti": [],
-   "img": "img/luoghi/pozdefer.webp"
+   "img": "img/luoghi/sessione-15.webp"
   }
  ],
  "pv": {
